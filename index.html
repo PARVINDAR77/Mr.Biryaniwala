@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mr. Biryaniwala — Late-night Hyderabadi dum biryani and charcoal tandoor house. Sealed under dough, opened at your table.">
+  <title>Mr. Biryaniwala — Hyderabadi Dum Biryani &amp; Tandoor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='8' fill='%23050505'/%3E%3Cpath d='M14 10C14 8 15.4 7.3 15.4 5.5M18 9.2C18 7 19.5 6.2 19.5 4.2M22 10C22 8 23.4 7.3 23.4 5.5' stroke='%23e8a838' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M9 17.5H27M10.5 18C8.8 20.8 8.8 25.2 11.2 27.6C13 29.3 15.4 30.2 18 30.2C20.6 30.2 23 29.3 24.8 27.6C27.2 25.2 27.2 20.8 25.5 18' stroke='%23e8a838' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Fraunces (300, 400, 800; italic 300, 400) & DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,800;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+  <!-- =====================================================================
+       GLOBAL LOADER — 0% to 100% counter, handi pot icon, "LIGHTING THE COALS"
+       ===================================================================== -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading Mr. Biryaniwala">
+    <div class="loader__inner">
+      <div class="loader__pot" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Steam wisps -->
+          <path class="pot-steam pot-steam--1" d="M18 14C18 11 20 10 20 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="pot-steam pot-steam--2" d="M24 13C24 9.5 26 8.5 26 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="pot-steam pot-steam--3" d="M30 14C30 11 32 10 32 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- Lid knob & sealed lid -->
+          <circle cx="24" cy="17.5" r="1.6" fill="currentColor"/>
+          <path d="M13.5 22.5C15.5 19.5 19.3 18.5 24 18.5C28.7 18.5 32.5 19.5 34.5 22.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Dough seal rim -->
+          <path d="M11 23.5H37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <!-- Handi belly -->
+          <path d="M13 24C10.8 27.6 10.6 33.4 13.8 36.8C16.2 39.2 19.8 40.5 24 40.5C28.2 40.5 31.8 39.2 34.2 36.8C37.4 33.4 37.2 27.6 35 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <!-- Subtle base -->
+          <path d="M18.5 41H29.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="loader__count-wrap">
+        <span id="loaderCount" class="loader__count">0</span><span class="loader__percent">%</span>
+      </div>
+
+      <div class="loader__bar" aria-hidden="true">
+        <span id="loaderFill" class="loader__fill"></span>
+      </div>
+
+      <p class="loader__label mono">LIGHTING THE COALS</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FIXED HEADER — Brand mark left, exact mono nav links right
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <a href="#hero" class="brand" aria-label="Mr. Biryaniwala Home">
+      <span class="brand__icon" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 10C14 8 15.4 7.3 15.4 5.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          <path d="M18 9.2C18 7 19.5 6.2 19.5 4.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          <path d="M22 10C22 8 23.4 7.3 23.4 5.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          <circle cx="18" cy="13.2" r="1.2" fill="currentColor"/>
+          <path d="M10 16.8C11.6 14.5 14.4 13.8 18 13.8C21.6 13.8 24.4 14.5 26 16.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M8.5 17.6H27.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M10 18.2C8.2 21 8.1 25.5 10.6 28C12.4 29.8 15 30.8 18 30.8C21 30.8 23.6 29.8 25.4 28C27.9 25.5 27.8 21 26 18.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__mr">Mr.</span>
+        <span class="brand__name mono">BIRYANIWALA</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#the-dum" class="site-nav__link mono">THE DUM</a>
+      <a href="#spices" class="site-nav__link mono">SPICES</a>
+      <a href="#menu" class="site-nav__link mono">MENU</a>
+      <a href="#tandoor" class="site-nav__link mono">TANDOOR</a>
+      <a href="#visit" class="site-nav__link mono">VISIT</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================================================================
+         SECTION 1 — HERO (100vh Dish Slider + Physical Pull-Cord Theme Switch)
+         =================================================================== -->
+    <section id="hero" class="hero" aria-label="Signature Dishes Showcase">
+      <!-- Physical Hanging Brass Pull-Cord Light/Dark Switch (ported from LightSwitch.tsx) -->
+      <div class="pull-switch" id="pullSwitch">
+        <div class="pull-switch__grommet" aria-hidden="true"></div>
+        <div class="pull-switch__cord" id="pullSwitchCord" aria-hidden="true"></div>
+        <button
+          type="button"
+          id="pullSwitchBead"
+          class="pull-switch__bead"
+          role="switch"
+          aria-checked="true"
+          aria-label="Pull or click brass cord to switch between late-night dark mode and warm daylight mode"
+        >
+          <span class="pull-switch__glow" id="pullSwitchGlow" aria-hidden="true"></span>
+        </button>
+        <span class="pull-switch__hint mono" id="pullSwitchHint" aria-hidden="true">PULL FOR DAY</span>
+      </div>
+
+      <!-- One-shot radial lamp flash / nightfall vignette on theme toggle -->
+      <div id="themeFlash" class="theme-flash" aria-hidden="true"></div>
+
+      <!-- Top-right masked uppercase marquee -->
+      <div class="hero__marquee" aria-hidden="true">
+        <div class="hero__marquee-track">
+          <span class="hero__marquee-text">HYDERABAD, DUM (IN) <span class="marquee-dot">&bull;</span> SLOW-COOKED (HANDI BIRYANI) <span class="marquee-dot">&bull;</span>&nbsp;</span>
+          <span class="hero__marquee-text">HYDERABAD, DUM (IN) <span class="marquee-dot">&bull;</span> SLOW-COOKED (HANDI BIRYANI) <span class="marquee-dot">&bull;</span>&nbsp;</span>
+          <span class="hero__marquee-text">HYDERABAD, DUM (IN) <span class="marquee-dot">&bull;</span> SLOW-COOKED (HANDI BIRYANI) <span class="marquee-dot">&bull;</span>&nbsp;</span>
+          <span class="hero__marquee-text">HYDERABAD, DUM (IN) <span class="marquee-dot">&bull;</span> SLOW-COOKED (HANDI BIRYANI) <span class="marquee-dot">&bull;</span>&nbsp;</span>
+        </div>
+      </div>
+
+      <!-- Cinematic overhead studio spotlight + dynamic radial ember core -->
+      <div class="hero__spotlight" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <canvas id="heroAtmosphere" class="hero__atmosphere" aria-hidden="true"></canvas>
+
+      <!-- Left Editorial Column (~330px wide) -->
+      <div class="hero__info" id="heroInfo">
+        <div class="hero__eyebrow mono">
+          <span class="hero__dot" aria-hidden="true"></span>
+          <span>MR. BIRYANIWALA</span>
+        </div>
+
+        <div class="hero__counter">
+          <span id="heroNumber" class="hero__num">01</span>
+          <sup class="hero__total mono">/ 08</sup>
+        </div>
+
+        <p id="heroCategory" class="hero__category mono">SIGNATURE &middot; DUM</p>
+
+        <h1 class="hero__title">
+          <span id="heroTitleMain" class="hero__title-main">Chicken Dum</span>
+          <em id="heroTitleItalic" class="hero__title-italic">Biryani</em>
+        </h1>
+
+        <p id="heroDesc" class="hero__desc">
+          Slow-cooked chicken and saffron basmati, sealed under dough and dum-cooked until the lid is opened at your table.
+        </p>
+
+        <div class="hero__actions">
+          <span id="heroPrice" class="hero__price">$23.90</span>
+          <button type="button" id="heroAddBtn" class="hero__add mono" aria-live="polite">
+            ADD TO TABLE +
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Floating Dish + Orbiting Ingredients + Giant Gradient Word -->
+      <div class="hero__stage" id="heroStage">
+        <!-- Giant bold serif backdrop word -->
+        <div class="hero__word-wrap" id="heroWordWrap" aria-hidden="true">
+          <span id="heroBigWord" class="hero__big-word">Biriyani</span>
+        </div>
+
+        <!-- Dish parallax wrapper -->
+        <div class="hero__parallax" id="heroParallax">
+          <!-- Volumetric rising CSS steam wisps (active on hot dishes) -->
+          <div class="hero__steam" id="heroSteam" aria-hidden="true">
+            <span class="steam-wisp steam-wisp--1"></span>
+            <span class="steam-wisp steam-wisp--2"></span>
+            <span class="steam-wisp steam-wisp--3"></span>
+            <span class="steam-wisp steam-wisp--4"></span>
+          </div>
+
+          <!-- Back-depth erupting ingredient layer (behind dish silhouette) -->
+          <div class="hero__particles hero__particles--back" id="heroParticlesBack" aria-hidden="true"></div>
+
+          <!-- Hero Dish transparent PNG cutout -->
+          <div class="hero__dish-wrap" id="heroDishWrap">
+            <img
+              id="heroDishImg"
+              class="hero__dish-img"
+              src="assets/dish-01-chicken-dum-biryani.png"
+              alt="Chicken Dum Biryani in a hammered copper handi"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </div>
+
+          <!-- Front-depth erupting ingredient layer (bursting out of dish mouth) -->
+          <div class="hero__particles hero__particles--front" id="heroParticles" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Right Vertical Dish Index (desktop) -->
+      <aside class="hero__index" aria-label="Dish Selector">
+        <ul id="heroIndexList" class="hero__index-list">
+          <!-- Populated cleanly via script.js for single source of truth; fallback markup below -->
+          <li class="hero__index-item is-active"><button type="button" data-dish="0"><span class="mono">CHICKEN DUM BIRYANI</span><span class="hero__index-dash"></span></button></li>
+          <li class="hero__index-item"><button type="button" data-dish="1"><span class="mono">BUTTER CHICKEN</span><span class="hero__index-dash"></span></button></li>
+          <li class="hero__index-item"><button type="button" data-dish="2"><span class="mono">TANDOORI CHICKEN</span><span class="hero__index-dash"></span></button></li>
+          <li class="hero__index-item"><button type="button" data-dish="3"><span class="mono">LAMB SEEKH KEBAB</span><span class="hero__index-dash"></span></button></li>
+          <li class="hero__index-item"><button type="button" data-dish="4"><span class="mono">PANEER TIKKA</span><span class="hero__index-dash"></span></button></li>
+          <li class="hero__index-item"><button type="button" data-dish="5"><span class="mono">DAL MAKHANI</span><span class="hero__index-dash"></span></button></li>
+          <li class="hero__index-item"><button type="button" data-dish="6"><span class="mono">GARLIC BUTTER NAAN</span><span class="hero__index-dash"></span></button></li>
+          <li class="hero__index-item"><button type="button" data-dish="7"><span class="mono">MANGO LASSI</span><span class="hero__index-dash"></span></button></li>
+        </ul>
+      </aside>
+
+      <!-- Compact Mobile Dish Switcher (visible <860px only) -->
+      <div class="hero__mobile-dots" id="heroMobileDots" role="tablist" aria-label="Select dish"></div>
+
+      <!-- Bottom Bar -->
+      <div class="hero__bottom">
+        <a href="#the-dum" class="hero__scroll-cue mono">SCROLL TO BEGIN THE DUM</a>
+        <div class="hero__progress-track" aria-hidden="true">
+          <span id="heroProgressFill" class="hero__progress-fill"></span>
+        </div>
+        <div class="hero__slide-fraction mono">
+          <button type="button" id="heroPrevBtn" class="hero__nav-arrow" aria-label="Previous dish">&larr;</button>
+          <span id="heroFractionCurrent">01</span>
+          <span class="hero__fraction-dash">&mdash;</span>
+          <span>08</span>
+          <button type="button" id="heroNextBtn" class="hero__nav-arrow" aria-label="Next dish">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2 — THE DUM (Word-by-Word Scroll Reveal Story)
+         =================================================================== -->
+    <section id="the-dum" class="section dum">
+      <div class="container">
+        <div class="section-label mono reveal">
+          <span class="section-label__num">01</span>
+          <span class="section-label__dash" aria-hidden="true">&mdash;&mdash;</span>
+          <span class="section-label__title">THE DUM</span>
+        </div>
+
+        <p id="dumStory" class="dum__story" aria-label="Every handi starts the night before. Meat rests in yoghurt and red chilli, basmati is washed until the water runs clear, and eleven whole spices are toasted until the kitchen smells like a wedding. Then we layer it, seal the lid with dough, and leave it alone for an hour. This is the oldest trick in Hyderabad, and the oldest rule in our kitchen.">
+          Every handi starts the night before. Meat rests in
+          <span class="dum__chip" aria-hidden="true">
+            <img src="assets/chip-marinated-meat.jpg" alt="" loading="lazy" decoding="async">
+          </span>
+          yoghurt and red chilli, basmati is washed until the water runs clear, and
+          <span class="dum__chip" aria-hidden="true">
+            <img src="assets/chip-golden-spices.jpg" alt="" loading="lazy" decoding="async">
+          </span>
+          eleven whole spices are toasted until the kitchen smells like a wedding. Then we layer it, seal the lid with dough, and leave it alone for an hour. This is the oldest trick in Hyderabad, and the oldest rule in our kitchen.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3 — FIVE STEPS, ONE LID (300vh Pinned Horizontal Scroll)
+         =================================================================== -->
+    <section id="steps" class="steps" aria-label="Five Steps, One Lid">
+      <div class="steps__sticky">
+        <div class="steps__header container">
+          <div class="section-label mono reveal">
+            <span class="section-label__num">02</span>
+            <span class="section-label__dash" aria-hidden="true">&mdash;&mdash;</span>
+            <span class="section-label__title">FIVE STEPS &middot; ONE LID</span>
+          </div>
+        </div>
+
+        <div class="steps__viewport" id="stepsViewport">
+          <div class="steps__track" id="stepsTrack">
+            <article class="step-card">
+              <div class="step-card__media">
+                <img src="assets/step-01-marinate.jpg" alt="Chicken marinating overnight in Kashmiri red chilli and yoghurt" loading="lazy" decoding="async">
+              </div>
+              <div class="step-card__meta">
+                <span class="step-card__num">01</span>
+                <div class="step-card__titles">
+                  <h3 class="step-card__name">Marinate</h3>
+                  <span class="step-card__tag mono">OVERNIGHT</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-card__media">
+                <img src="assets/step-02-parboil.jpg" alt="Long-grain basmati rice parboiling with whole spices" loading="lazy" decoding="async">
+              </div>
+              <div class="step-card__meta">
+                <span class="step-card__num">02</span>
+                <div class="step-card__titles">
+                  <h3 class="step-card__name">Parboil</h3>
+                  <span class="step-card__tag mono">RICE</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-card__media">
+                <img src="assets/step-03-layer.jpg" alt="Layering saffron basmati, fried onions, and mint inside a copper handi" loading="lazy" decoding="async">
+              </div>
+              <div class="step-card__meta">
+                <span class="step-card__num">03</span>
+                <div class="step-card__titles">
+                  <h3 class="step-card__name">Layer</h3>
+                  <span class="step-card__tag mono">HANDI</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-card__media">
+                <img src="assets/step-04-seal.jpg" alt="Sealing the handi lid airtight with golden wheat dough" loading="lazy" decoding="async">
+              </div>
+              <div class="step-card__meta">
+                <span class="step-card__num">04</span>
+                <div class="step-card__titles">
+                  <h3 class="step-card__name">Seal</h3>
+                  <span class="step-card__tag mono">DOUGH</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-card__media">
+                <img src="assets/step-05-dum.jpg" alt="Dough-sealed brass handi slow-cooking on glowing charcoal embers for 60 minutes" loading="lazy" decoding="async">
+              </div>
+              <div class="step-card__meta">
+                <span class="step-card__num">05</span>
+                <div class="step-card__titles">
+                  <h3 class="step-card__name">Dum</h3>
+                  <span class="step-card__tag mono">60 MIN</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4 — RICE REVEAL (280vh Sticky Full-Bleed -> Giant BIRYANI)
+         =================================================================== -->
+    <section id="rice-reveal" class="rice-reveal" aria-label="Opened at the table. Never before.">
+      <div class="rice-reveal__sticky">
+        <!-- Full-bleed rice photograph layer -->
+        <div class="rice-reveal__photo-layer" id="ricePhotoLayer">
+          <img
+            src="assets/rice-texture.jpg"
+            alt="Fragrant saffron-gold Hyderabadi basmati biryani rice with fried onions, cashews, and mint"
+            class="rice-reveal__photo"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="rice-reveal__vignette" aria-hidden="true"></div>
+          <p class="rice-reveal__caption" id="riceCaption">
+            Opened at the table. <em>Never before.</em>
+          </p>
+        </div>
+
+        <!-- Giant rice-filled BIRYANI typography layer -->
+        <div class="rice-reveal__word-layer" id="riceWordLayer">
+          <h2 class="rice-reveal__word" id="riceWord">BIRYANI</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5 — SPICES (03 —— IN THE HANDI, Sticky Left + Active Center Row)
+         =================================================================== -->
+    <section id="spices" class="section spices">
+      <div class="container">
+        <div class="section-label mono reveal">
+          <span class="section-label__num">03</span>
+          <span class="section-label__dash" aria-hidden="true">&mdash;&mdash;</span>
+          <span class="section-label__title">IN THE HANDI</span>
+        </div>
+
+        <div class="spices__grid">
+          <!-- Left Sticky Visual Stage & Heading -->
+          <div class="spices__left">
+            <h2 class="spices__heading reveal">
+              Eleven spices.<br>
+              <em>Toasted</em> every<br>
+              morning.
+            </h2>
+
+            <div class="spices__visual reveal">
+              <div class="spices__stage" id="spicesStage" aria-live="polite">
+                <!-- Soft radial ember + circular-masked dark flat-lay atmosphere (zero hard edges) -->
+                <div class="spices__stage-glow" aria-hidden="true"></div>
+                <img
+                  src="assets/spices-flatlay.jpg"
+                  alt=""
+                  class="spices__stage-ambient"
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+                <!-- All 9 spice cutouts: each blooms into center spotlight on scroll, then orbits -->
+                <div class="spice-stage__item is-active" data-spice-idx="0" style="--ox: 18%; --oy: 22%; --or: -16deg;">
+                  <img src="assets/ing-cardamom.png" alt="Black Cardamom pod" loading="lazy" decoding="async">
+                </div>
+                <div class="spice-stage__item" data-spice-idx="1" style="--ox: 82%; --oy: 20%; --or: 18deg;">
+                  <img src="assets/ing-clove.png" alt="Whole Clove" loading="lazy" decoding="async">
+                </div>
+                <div class="spice-stage__item" data-spice-idx="2" style="--ox: 14%; --oy: 52%; --or: -12deg;">
+                  <img src="assets/ing-cinnamon.png" alt="Cinnamon bark quill" loading="lazy" decoding="async">
+                </div>
+                <div class="spice-stage__item" data-spice-idx="3" style="--ox: 85%; --oy: 48%; --or: 14deg;">
+                  <img src="assets/ing-star-anise.png" alt="Star Anise flower" loading="lazy" decoding="async">
+                </div>
+                <div class="spice-stage__item" data-spice-idx="4" style="--ox: 20%; --oy: 80%; --or: -18deg;">
+                  <img src="assets/ing-bay-leaf.png" alt="Dried Bay Leaf" loading="lazy" decoding="async">
+                </div>
+                <div class="spice-stage__item" data-spice-idx="5" style="--ox: 80%; --oy: 78%; --or: 12deg;">
+                  <img src="assets/ing-mace.png" alt="Vibrant Mace blades" loading="lazy" decoding="async">
+                </div>
+                <div class="spice-stage__item" data-spice-idx="6" style="--ox: 50%; --oy: 13%; --or: -8deg;">
+                  <img src="assets/ing-shahi-jeera.png" alt="Shahi Jeera royal cumin seeds" loading="lazy" decoding="async">
+                </div>
+                <div class="spice-stage__item" data-spice-idx="7" style="--ox: 48%; --oy: 88%; --or: 10deg;">
+                  <img src="assets/ing-black-pepper.png" alt="Whole Black Peppercorns" loading="lazy" decoding="async">
+                </div>
+                <div class="spice-stage__item" data-spice-idx="8" style="--ox: 50%; --oy: 50%; --or: 0deg;">
+                  <img src="assets/ing-kewra.png" alt="Kewra essence glass flacon" loading="lazy" decoding="async">
+                </div>
+              </div>
+
+              <!-- Live mono caption tracking the currently opened spice -->
+              <div class="spices__caption">
+                <span id="spiceStageNum" class="spices__caption-num mono">01 / 09</span>
+                <span id="spiceStageName" class="spices__caption-name">Black Cardamom</span>
+                <span id="spiceStageHindi" class="spices__caption-hindi mono">Badi Elaichi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Scrolling 9-Row Spice List (opens one by one with inline image reveal) -->
+          <ol class="spices__list" id="spicesList">
+            <li class="spice-row is-active" data-spice-idx="0" data-name="Black Cardamom" data-hindi="Badi Elaichi">
+              <span class="spice-row__num mono">01</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Black Cardamom</h3>
+                <span class="spice-row__hindi mono">बड़ी इलायची &middot; Badi Elaichi</span>
+              </div>
+              <p class="spice-row__desc">Smoky and camphor-sweet, it anchors the whole pot.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-cardamom.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">WHOLE POD &middot; BASE AROMA</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="spice-row" data-spice-idx="1" data-name="Clove" data-hindi="Laung">
+              <span class="spice-row__num mono">02</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Clove</h3>
+                <span class="spice-row__hindi mono">लौंग &middot; Laung</span>
+              </div>
+              <p class="spice-row__desc">Warm and numbing, used sparingly for depth.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-clove.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">DRIED BUD &middot; WARM DEPTH</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="spice-row" data-spice-idx="2" data-name="Cinnamon" data-hindi="Dalchini">
+              <span class="spice-row__num mono">03</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Cinnamon</h3>
+                <span class="spice-row__hindi mono">दालचीनी &middot; Dalchini</span>
+              </div>
+              <p class="spice-row__desc">Sweet bark that rounds the heat.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-cinnamon.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">ROLLED BARK &middot; SWEET HEAT</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="spice-row" data-spice-idx="3" data-name="Star Anise" data-hindi="Chakri Phool">
+              <span class="spice-row__num mono">04</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Star Anise</h3>
+                <span class="spice-row__hindi mono">चक्र फूल &middot; Chakri Phool</span>
+              </div>
+              <p class="spice-row__desc">Liquorice notes that lift the meat.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-star-anise.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">EIGHT-POINT POD &middot; FLORAL LIFT</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="spice-row" data-spice-idx="4" data-name="Bay Leaf" data-hindi="Tej Patta">
+              <span class="spice-row__num mono">05</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Bay Leaf</h3>
+                <span class="spice-row__hindi mono">तेज पत्ता &middot; Tej Patta</span>
+              </div>
+              <p class="spice-row__desc">Quiet, herbal, and always in the rice.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-bay-leaf.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">WHOLE LEAF &middot; RICE INFUSION</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="spice-row" data-spice-idx="5" data-name="Mace" data-hindi="Javitri">
+              <span class="spice-row__num mono">06</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Mace</h3>
+                <span class="spice-row__hindi mono">जावित्री &middot; Javitri</span>
+              </div>
+              <p class="spice-row__desc">The delicate lace around nutmeg.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-mace.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">BLADE LACE &middot; WARM SPICE</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="spice-row" data-spice-idx="6" data-name="Shahi Jeera" data-hindi="Shahi Jeera">
+              <span class="spice-row__num mono">07</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Shahi Jeera</h3>
+                <span class="spice-row__hindi mono">शाही जीरा &middot; Shahi Jeera</span>
+              </div>
+              <p class="spice-row__desc">Royal cumin, nutty and sweet.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-shahi-jeera.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">ROYAL SEED &middot; TOASTED NUTTINESS</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="spice-row" data-spice-idx="7" data-name="Black Pepper" data-hindi="Kali Mirch">
+              <span class="spice-row__num mono">08</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Black Pepper</h3>
+                <span class="spice-row__hindi mono">काली मिर्च &middot; Kali Mirch</span>
+              </div>
+              <p class="spice-row__desc">Sharp bite that cuts through the ghee.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-black-pepper.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">WHOLE PEPPERCORN &middot; CRISP HEAT</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="spice-row" data-spice-idx="8" data-name="Kewra" data-hindi="Kewra">
+              <span class="spice-row__num mono">09</span>
+              <div class="spice-row__name-wrap">
+                <h3 class="spice-row__name">Kewra</h3>
+                <span class="spice-row__hindi mono">केवड़ा &middot; Kewra</span>
+              </div>
+              <p class="spice-row__desc">Screwpine water, floral and cool, added at the end.</p>
+              <div class="spice-row__reveal" aria-hidden="true">
+                <div class="spice-row__reveal-inner">
+                  <div class="spice-row__thumb">
+                    <img src="assets/ing-kewra.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <span class="spice-row__note mono">DISTILLED ESSENCE &middot; FINAL DROP</span>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6 — TANDOOR (04 —— TANDOOR, Firelight Lantern & Charcoal Sparks)
+         =================================================================== -->
+    <section id="tandoor" class="section tandoor">
+      <!-- Layer 1: Live rising charcoal embers & tandoor hearth glow -->
+      <canvas id="tandoorEmbersCanvas" class="tandoor__embers" aria-hidden="true"></canvas>
+
+      <!-- Layer 2: Real selectable content & 3 tall cards with 7% hover zoom -->
+      <div class="container tandoor__content">
+        <div class="tandoor__top">
+          <div class="section-label mono reveal">
+            <span class="section-label__num">04</span>
+            <span class="section-label__dash" aria-hidden="true">&mdash;&mdash;</span>
+            <span class="section-label__title">TANDOOR</span>
+          </div>
+        </div>
+
+        <div class="tandoor__intro reveal">
+          <h2 class="tandoor__heading">Made for <em>fire.</em></h2>
+          <p class="tandoor__copy">
+            A clay oven fed with charcoal, running hotter than anything else in the kitchen. Kebabs sear in minutes, naan puffs against the wall, and nothing ever sees a microwave.
+          </p>
+        </div>
+
+        <div class="tandoor__grid">
+          <article class="tandoor-card reveal">
+            <div class="tandoor-card__frame">
+              <img src="assets/tandoor-01-chicken.jpg" alt="Charcoal-roasted Tandoori Chicken with blistered spiced skin" loading="lazy" decoding="async">
+            </div>
+            <h3 class="tandoor-card__title">Tandoori <em>Chicken</em></h3>
+          </article>
+
+          <article class="tandoor-card reveal">
+            <div class="tandoor-card__frame">
+              <img src="assets/tandoor-02-seekh-kebab.jpg" alt="Hand-minced Lamb Seekh Kebab fired on forged iron skewers" loading="lazy" decoding="async">
+            </div>
+            <h3 class="tandoor-card__title">Seekh <em>Kebab</em></h3>
+          </article>
+
+          <article class="tandoor-card reveal">
+            <div class="tandoor-card__frame">
+              <img src="assets/tandoor-03-paneer-tikka.jpg" alt="Spiced Paneer Tikka cubes charred with peppers over charcoal" loading="lazy" decoding="async">
+            </div>
+            <h3 class="tandoor-card__title">Paneer <em>Tikka</em></h3>
+          </article>
+        </div>
+      </div>
+
+      <!-- Layer 3: Warm fiery-amber screen-blended radial tint canvas (zero DOM style churn) -->
+      <canvas id="tandoorAmberTint" class="tandoor__amber-tint" aria-hidden="true"></canvas>
+
+      <!-- Layer 4: Charcoal darkness veil with flickering destination-out firelight beam -->
+      <canvas id="tandoorDarkCanvas" class="tandoor__dark-veil" aria-hidden="true"></canvas>
+
+      <!-- Layer 5: Above-veil firelight cue & subtle torch toggle -->
+      <div class="container tandoor__hud">
+        <span id="tandoorCue" class="tandoor__cue mono">MOVE CURSOR TO EXPLORE &middot; CLICK TO STOKE THE COALS</span>
+        <button type="button" id="tandoorTorchToggle" class="tandoor__toggle mono" aria-pressed="true">
+          <span class="tandoor__toggle-dot" aria-hidden="true"></span>
+          <span>FIRELIGHT ON</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 7 — MENU (05 —— MENU, "the whole table." + Cursor Preview + Filters)
+         =================================================================== -->
+    <section id="menu" class="section menu">
+      <div class="container">
+        <div class="section-label mono reveal">
+          <span class="section-label__num">05</span>
+          <span class="section-label__dash" aria-hidden="true">&mdash;&mdash;</span>
+          <span class="section-label__title">MENU</span>
+        </div>
+
+        <h2 class="menu__heading reveal">the <em>whole</em> table.</h2>
+
+        <!-- 8 Signature Showcase Rows with Cursor-Following Round Dish Image -->
+        <ul class="menu-showcase" id="menuShowcase">
+          <li class="menu-row is-active" data-img="assets/dish-01-chicken-dum-biryani.png" data-alt="Chicken Dum Biryani">
+            <span class="menu-row__num mono">01</span>
+            <h3 class="menu-row__name">Chicken Dum Biryani</h3>
+            <p class="menu-row__desc">Slow-cooked chicken and saffron basmati, sealed under dough and opened at your table.</p>
+            <span class="menu-row__price mono">$23.90</span>
+          </li>
+
+          <li class="menu-row" data-img="assets/dish-02-butter-chicken.png" data-alt="Butter Chicken">
+            <span class="menu-row__num mono">02</span>
+            <h3 class="menu-row__name">Butter Chicken</h3>
+            <p class="menu-row__desc">Charred tandoori chicken folded into tomato, butter and cream gravy with kasuri methi.</p>
+            <span class="menu-row__price mono">$22.90</span>
+          </li>
+
+          <li class="menu-row" data-img="assets/dish-03-tandoori-chicken.png" data-alt="Tandoori Chicken">
+            <span class="menu-row__num mono">03</span>
+            <h3 class="menu-row__name">Tandoori Chicken</h3>
+            <p class="menu-row__desc">Marinated overnight in hung curd and Kashmiri chilli, roasted until the edges blister.</p>
+            <span class="menu-row__price mono">$18.90</span>
+          </li>
+
+          <li class="menu-row" data-img="assets/dish-04-lamb-seekh-kebab.png" data-alt="Lamb Seekh Kebab">
+            <span class="menu-row__num mono">04</span>
+            <h3 class="menu-row__name">Lamb Seekh Kebab</h3>
+            <p class="menu-row__desc">Hand-minced lamb with green chilli, ginger and mint, fired on iron skewers over charcoal.</p>
+            <span class="menu-row__price mono">$19.90</span>
+          </li>
+
+          <li class="menu-row" data-img="assets/dish-05-paneer-tikka.png" data-alt="Paneer Tikka">
+            <span class="menu-row__num mono">05</span>
+            <h3 class="menu-row__name">Paneer Tikka</h3>
+            <p class="menu-row__desc">Cottage cheese, peppers and onion in a spiced yoghurt marinade, charred at the edges.</p>
+            <span class="menu-row__price mono">$17.90</span>
+          </li>
+
+          <li class="menu-row" data-img="assets/dish-06-dal-makhani.png" data-alt="Dal Makhani">
+            <span class="menu-row__num mono">06</span>
+            <h3 class="menu-row__name">Dal Makhani</h3>
+            <p class="menu-row__desc">Black lentils and kidney beans simmered through the night with butter and cream.</p>
+            <span class="menu-row__price mono">$17.90</span>
+          </li>
+
+          <li class="menu-row" data-img="assets/dish-07-garlic-butter-naan.png" data-alt="Garlic Butter Naan">
+            <span class="menu-row__num mono">07</span>
+            <h3 class="menu-row__name">Garlic Butter Naan</h3>
+            <p class="menu-row__desc">Blistered in the tandoor, brushed with garlic butter and torn at the table.</p>
+            <span class="menu-row__price mono">$5.00</span>
+          </li>
+
+          <li class="menu-row" data-img="assets/dish-08-mango-lassi.png" data-alt="Mango Lassi">
+            <span class="menu-row__num mono">08</span>
+            <h3 class="menu-row__name">Mango Lassi</h3>
+            <p class="menu-row__desc">Alphonso mango whipped with thick yoghurt, cardamom and a pinch of saffron.</p>
+            <span class="menu-row__price mono">$7.50</span>
+          </li>
+        </ul>
+
+        <!-- Filter Pills + Live-Filtered 2-Column List (11 items exact) -->
+        <div class="menu-catalog reveal">
+          <div class="menu-pills" id="menuPills" role="tablist" aria-label="Filter menu by category">
+            <button type="button" class="menu-pill mono is-active" data-filter="all" role="tab" aria-selected="true">ALL 11</button>
+            <button type="button" class="menu-pill mono" data-filter="biryani" role="tab" aria-selected="false">BIRYANI 5</button>
+            <button type="button" class="menu-pill mono" data-filter="tandoor" role="tab" aria-selected="false">TANDOOR 2</button>
+            <button type="button" class="menu-pill mono" data-filter="curries" role="tab" aria-selected="false">CURRIES 2</button>
+            <button type="button" class="menu-pill mono" data-filter="breads" role="tab" aria-selected="false">BREADS 1</button>
+            <button type="button" class="menu-pill mono" data-filter="drinks" role="tab" aria-selected="false">DRINKS 1</button>
+          </div>
+
+          <ul class="menu-grid" id="menuGrid">
+            <li class="menu-grid__item" data-category="biryani">
+              <span class="menu-grid__name">Chicken Dum Biryani</span>
+              <span class="menu-grid__price mono">$23.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="biryani">
+              <span class="menu-grid__name">Lamb Dum Biryani</span>
+              <span class="menu-grid__price mono">$26.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="biryani">
+              <span class="menu-grid__name">Egg Dum Biryani</span>
+              <span class="menu-grid__price mono">$19.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="biryani">
+              <span class="menu-grid__name">Veg Dum Biryani</span>
+              <span class="menu-grid__price mono">$18.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="biryani">
+              <span class="menu-grid__name">Paneer Dum Biryani</span>
+              <span class="menu-grid__price mono">$21.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="tandoor">
+              <span class="menu-grid__name">Tandoori Chicken</span>
+              <span class="menu-grid__price mono">$18.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="tandoor">
+              <span class="menu-grid__name">Lamb Seekh Kebab</span>
+              <span class="menu-grid__price mono">$19.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="curries">
+              <span class="menu-grid__name">Butter Chicken</span>
+              <span class="menu-grid__price mono">$22.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="curries">
+              <span class="menu-grid__name">Dal Makhani</span>
+              <span class="menu-grid__price mono">$17.90</span>
+            </li>
+            <li class="menu-grid__item" data-category="breads">
+              <span class="menu-grid__name">Garlic Butter Naan</span>
+              <span class="menu-grid__price mono">$5.00</span>
+            </li>
+            <li class="menu-grid__item" data-category="drinks">
+              <span class="menu-grid__name">Mango Lassi</span>
+              <span class="menu-grid__price mono">$7.50</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cursor-Following Floating Round Dish Preview -->
+      <div class="menu-preview" id="menuPreview" aria-hidden="true">
+        <img id="menuPreviewImg" src="assets/dish-01-chicken-dum-biryani.png" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 8 — BUTTER. GHEE. PATIENCE. (Tempered Mirror Shatter Reveal)
+         =================================================================== -->
+    <section id="craft" class="craft" aria-label="Butter. Ghee. Patience.">
+      <!-- Under-glass stage: starts slightly scaled & blurred, snaps crisp on glass impact -->
+      <div class="craft__under" id="craftUnder" data-revealed="false">
+        <!-- Blurred pouring golden ghee backdrop + soft animated ribbons -->
+        <div class="craft__ghee-backdrop" aria-hidden="true">
+          <img src="assets/ghee-streams.jpg" alt="" class="craft__ghee-img" loading="lazy" decoding="async">
+          <div class="craft__stream craft__stream--1"></div>
+          <div class="craft__stream craft__stream--2"></div>
+          <div class="craft__stream craft__stream--3"></div>
+        </div>
+
+        <!-- Center 3-line display stack -->
+        <div class="craft__center">
+          <h2 class="craft__headline">
+            <span class="craft__line">Butter.</span>
+            <em class="craft__line craft__line--ghee">Ghee.</em>
+            <span class="craft__line">Patience.</span>
+          </h2>
+        </div>
+
+        <!-- Drifting Naan bottom-left & Dal bowl bottom-right -->
+        <div class="craft__float craft__float--naan" id="craftNaan" aria-hidden="true">
+          <img src="assets/craft-naan.png" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="craft__float craft__float--dal" id="craftDal" aria-hidden="true">
+          <img src="assets/craft-dal-bowl.png" alt="" loading="lazy" decoding="async">
+        </div>
+
+        <!-- Subtle editorial replay trigger shown after shards clear -->
+        <button type="button" id="craftReplayBtn" class="craft__replay mono" hidden>
+          REPLAY MIRROR &#8634;
+        </button>
+      </div>
+
+      <!-- Interactive obsidian mirror cover & 60fps radial shatter physics canvas -->
+      <canvas
+        id="craftGlassCanvas"
+        class="craft__glass"
+        role="button"
+        tabindex="0"
+        aria-label="Obsidian mirror cover reading Grab the perfect combination. Click, tap, or press Enter to shatter the mirror and reveal Butter, Ghee, Patience."
+      ></canvas>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 9 — VISIT & FOOTER (06 —— VISIT)
+         =================================================================== -->
+    <section id="visit" class="section visit">
+      <div class="container">
+        <div class="section-label mono reveal">
+          <span class="section-label__num">06</span>
+          <span class="section-label__dash" aria-hidden="true">&mdash;&mdash;</span>
+          <span class="section-label__title">VISIT</span>
+        </div>
+
+        <p class="visit__statement reveal">
+          No handi leaves the kitchen until it has rested ten minutes off the fire. Reserve a table and we will open yours at your seat.
+        </p>
+
+        <h2 class="visit__heading reveal">
+          Come lift<br>
+          <em>the lid.</em>
+        </h2>
+
+        <div class="visit__info reveal">
+          <div class="visit__col">
+            <span class="visit__label mono">ADDRESS</span>
+            <p class="visit__value">12 Charminar Road, Hyderabad</p>
+          </div>
+          <div class="visit__col">
+            <span class="visit__label mono">HOURS</span>
+            <p class="visit__value">Daily 12 pm &ndash; 11 pm</p>
+          </div>
+          <div class="visit__col">
+            <span class="visit__label mono">CALL</span>
+            <a href="tel:+919876543210" class="visit__value visit__tel">+91 98765 43210</a>
+          </div>
+        </div>
+
+        <div class="visit__cta-wrap reveal">
+          <button type="button" id="reserveOpenBtn" class="visit__cta mono">
+            RESERVE A TABLE
+          </button>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="container site-footer__inner">
+          <span class="mono">&copy; 2026 Mr. Biryaniwala</span>
+          <span class="mono">Dum &middot; Tandoor &middot; Patience</span>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       MINIMAL EDITORIAL OVERLAYS (Zero Extra Page Sections)
+       ===================================================================== -->
+  <!-- Corner Table Pill (appears once a guest clicks ADD TO TABLE +) -->
+  <button type="button" id="tablePill" class="table-pill mono" hidden aria-label="View your table selection">
+    <span class="table-pill__dot" aria-hidden="true"></span>
+    <span id="tablePillText">TABLE (0)</span>
+  </button>
+
+  <!-- Table Summary Modal -->
+  <div id="tableModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="tableModalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal="tableModal"></div>
+    <div class="modal__panel">
+      <div class="modal__top">
+        <span class="mono modal__eyebrow">YOUR TABLE</span>
+        <button type="button" class="modal__close mono" data-close-modal="tableModal" aria-label="Close table summary">CLOSE &times;</button>
+      </div>
+      <h3 id="tableModalTitle" class="modal__title">For the <em>table.</em></h3>
+      <ul id="tableItemsList" class="table-modal__list"></ul>
+      <div class="table-modal__footer">
+        <div class="table-modal__total">
+          <span class="mono">ESTIMATED TOTAL</span>
+          <span id="tableTotalPrice" class="table-modal__price">$0.00</span>
+        </div>
+        <div class="table-modal__actions">
+          <button type="button" id="tableClearBtn" class="modal__ghost mono">CLEAR</button>
+          <button type="button" id="tableReserveBtn" class="visit__cta mono">RESERVE WITH THIS ORDER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reservation Modal -->
+  <div id="reserveModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="reserveModalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal="reserveModal"></div>
+    <div class="modal__panel">
+      <div class="modal__top">
+        <span class="mono modal__eyebrow">06 &mdash;&mdash; RESERVATION</span>
+        <button type="button" class="modal__close mono" data-close-modal="reserveModal" aria-label="Close reservation dialog">CLOSE &times;</button>
+      </div>
+
+      <h3 id="reserveModalTitle" class="modal__title">Reserve a <em>handi.</em></h3>
+      <p class="modal__lead">12 Charminar Road, Hyderabad &middot; Daily 12 pm &ndash; 11 pm</p>
+
+      <form id="reserveForm" class="reserve-form" novalidate>
+        <div class="reserve-form__row">
+          <label class="reserve-field">
+            <span class="mono">GUESTS</span>
+            <select name="guests" required>
+              <option value="2">2 Guests</option>
+              <option value="4" selected>4 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="8">8 Guests (Whole Handi)</option>
+            </select>
+          </label>
+          <label class="reserve-field">
+            <span class="mono">DATE</span>
+            <input type="date" name="date" id="reserveDate" required>
+          </label>
+          <label class="reserve-field">
+            <span class="mono">TIME</span>
+            <select name="time" required>
+              <option value="12:30 PM">12:30 PM</option>
+              <option value="01:30 PM">01:30 PM</option>
+              <option value="07:30 PM">07:30 PM</option>
+              <option value="08:30 PM" selected>08:30 PM</option>
+              <option value="09:30 PM">09:30 PM</option>
+              <option value="10:15 PM">10:15 PM</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="reserve-form__row reserve-form__row--two">
+          <label class="reserve-field">
+            <span class="mono">YOUR NAME</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Aarav Rao" required>
+          </label>
+          <label class="reserve-field">
+            <span class="mono">PHONE</span>
+            <input type="tel" name="phone" autocomplete="tel" placeholder="+91 98765 43210" required>
+          </label>
+        </div>
+
+        <p id="reserveFormError" class="reserve-form__error mono" hidden></p>
+
+        <button type="submit" class="visit__cta mono reserve-form__submit">
+          CONFIRM RESERVATION
+        </button>
+      </form>
+
+      <div id="reserveSuccess" class="reserve-success" hidden>
+        <p class="reserve-success__tag mono">SEALED &amp; CONFIRMED</p>
+        <p id="reserveSuccessText" class="reserve-success__text"></p>
+        <button type="button" class="modal__ghost mono" data-close-modal="reserveModal">RETURN TO THE TABLE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Exclude local reference folders and source videos
+animations/
+WhatsApp Video*.mp4
+.DS_Store
+Thumbs.db
